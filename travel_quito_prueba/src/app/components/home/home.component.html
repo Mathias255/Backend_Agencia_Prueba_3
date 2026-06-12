@@ -1,0 +1,163 @@
+<!-- HERO SECTION -->
+<div class="home-wrapper">
+
+  <!-- Navbar -->
+  <nav class="top-nav">
+    <div class="nav-logo">
+      <div class="logo-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+        </svg>
+      </div>
+      <span class="logo-text">TravelQuito</span>
+    </div>
+    <button class="nav-login-btn" (click)="goToLogin()">
+      Iniciar Sesión
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-glow hero-glow-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">✈️ &nbsp;Agencia de Viajes Premium en Ecuador</div>
+      <h1 class="hero-title">
+        Descubre el Ecuador<br/>
+        <span class="gradient-text">más extraordinario</span>
+      </h1>
+      <p class="hero-subtitle">
+        Desde las místicas Islas Galápagos hasta la Selva Amazónica. Vive experiencias únicas con paquetes turísticos diseñados para cada aventurero.
+      </p>
+      <div class="hero-actions">
+        <button class="cta-primary" (click)="goToLogin()">
+          <span>Ver Paquetes y Reservar</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+        <a class="cta-secondary" href="#destinos">
+          Explorar Destinos ↓
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">4+</span>
+          <span class="stat-label">Destinos Únicos</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Reservas Seguras</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">IATA</span>
+          <span class="stat-label">Agentes Certificados</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero visual cards -->
+    <div class="hero-visual">
+      <div class="floating-card card-1 glass-panel">
+        <div class="fc-icon">🐢</div>
+        <div class="fc-info">
+          <span class="fc-title">Galápagos Premium</span>
+          <span class="fc-price">$1,250</span>
+        </div>
+        <span class="fc-tag">Más Popular</span>
+      </div>
+      <div class="floating-card card-2 glass-panel">
+        <div class="fc-icon">🏔️</div>
+        <div class="fc-info">
+          <span class="fc-title">Aventura Cotopaxi</span>
+          <span class="fc-price">$450</span>
+        </div>
+        <span class="fc-tag">Aventura</span>
+      </div>
+      <div class="floating-card card-3 glass-panel">
+        <div class="fc-icon">✅</div>
+        <div class="fc-info">
+          <span class="fc-title">Reserva Confirmada</span>
+          <span class="fc-sub">Reserva #1042</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="section-header">
+      <h2>¿Por qué elegir TravelQuito?</h2>
+      <p>Una plataforma pensada para clientes y agentes de viaje con tecnología de primer nivel</p>
+    </div>
+    <div class="features-grid">
+      @for (f of features; track f.title) {
+        <div class="feature-card glass-panel">
+          <div class="feature-icon">{{ f.icon }}</div>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Destinations Section -->
+  <section class="destinations-section" id="destinos">
+    <div class="section-header">
+      <h2>Nuestros Destinos</h2>
+      <p>Cada paquete es una experiencia cuidadosamente seleccionada</p>
+    </div>
+    <div class="destinations-grid">
+      @for (d of destinations; track d.name) {
+        <div class="dest-card glass-panel">
+          <div class="dest-emoji">{{ d.emoji }}</div>
+          <div class="dest-info">
+            <span class="dest-badge">{{ d.tag }}</span>
+            <h3>{{ d.name }}</h3>
+            <p class="dest-price">{{ d.price }}</p>
+          </div>
+          <div class="dest-overlay">
+            <button class="dest-btn" (click)="goToLogin()">Ver Detalles →</button>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner glass-panel">
+    <div class="cta-banner-content">
+      <div class="cta-banner-text">
+        <h2>¿Listo para tu próxima aventura?</h2>
+        <p>Ingresa al portal, explora los paquetes y reserva en minutos. Sin complicaciones.</p>
+      </div>
+      <button class="cta-primary large" (click)="goToLogin()">
+        <span>Acceder al Portal</span>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <div class="logo-icon small">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+        </svg>
+      </div>
+      <span>TravelQuito &copy; 2026</span>
+    </div>
+    <p class="footer-sub">Agencia de Viajes · Quito, Ecuador · Red de Agentes Certificados IATA</p>
+  </footer>
+
+</div>

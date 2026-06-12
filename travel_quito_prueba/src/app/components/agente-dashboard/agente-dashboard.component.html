@@ -1,0 +1,135 @@
+<div class="dashboard-wrapper">
+  <!-- Navbar -->
+  <nav class="navbar glass-panel">
+    <div class="nav-brand">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+      </svg>
+      <span>TravelQuito Agentes</span>
+    </div>
+    <div class="nav-user">
+      <span class="user-greeting">Operador: <strong>{{ username() }}</strong></span>
+      <button class="logout-btn" (click)="logout()">
+        <span>Salir</span>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="content-container">
+    <header class="dashboard-header">
+      <h1>Panel de Control de Agente</h1>
+      <p>Consulta de reservas en tiempo real conectando directamente al canal legacy WS-Security SOAP</p>
+    </header>
+
+    <!-- Search Controls -->
+    <div class="search-panel glass-panel">
+      <form [formGroup]="searchForm" (ngSubmit)="onSearch()" class="search-form">
+        <div class="search-fields">
+          <div class="form-group">
+            <label for="agenteId">ID de Agente IATA</label>
+            <div class="input-container">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="field-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+              <input type="number" id="agenteId" formControlName="agenteId" placeholder="Ej: 1" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="soapPassword">Contraseña de Seguridad WS</label>
+            <div class="input-container">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="field-icon">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <input type="password" id="soapPassword" formControlName="soapPassword" placeholder="Contraseña SOAP" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="glow-btn search-btn" [disabled]="isLoading()">
+          @if (isLoading()) {
+            <span class="spinner"></span>
+            <span>Consultando SOAP...</span>
+          } @else {
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="search-icon">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.637 10.637z" />
+            </svg>
+            <span>Consultar Reservas</span>
+          }
+        </button>
+      </form>
+    </div>
+
+    <!-- Error Banner -->
+    @if (errorMessage()) {
+      <div class="error-banner glass-panel">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <div>
+          <h4>Error de Consulta</h4>
+          <p>{{ errorMessage() }}</p>
+        </div>
+      </div>
+    }
+
+    <!-- Loading Spinner -->
+    @if (isLoading()) {
+      <div class="loader-container">
+        <div class="spinner"></div>
+        <p>Estableciendo handshake y consultando XML...</p>
+      </div>
+    }
+
+    <!-- Results Table -->
+    @if (!isLoading() && hasSearched()) {
+      <div class="results-panel">
+        @if (reservas().length > 0) {
+          <div class="table-container glass-panel">
+            <table class="premium-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Cliente</th>
+                  <th>Paquete Turístico</th>
+                  <th>Monto Cobrado</th>
+                  <th>Estado</th>
+                  <th>Fecha de Creación</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (res of reservas(); track res.id) {
+                  <tr>
+                    <td><span class="id-badge">#{{ res.id }}</span></td>
+                    <td><span class="user-cell">{{ res.clienteNombre }}</span></td>
+                    <td><strong>{{ res.paqueteNombre }}</strong></td>
+                    <td class="amount">${{ res.total | number:'1.2-2' }}</td>
+                    <td>
+                      <span class="status-badge" [class.confirmed]="res.estado === 'CONFIRMADA'">
+                        {{ res.estado }}
+                      </span>
+                    </td>
+                    <td class="date-cell">{{ res.fecha | date:'medium' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <!-- Empty State -->
+          <div class="empty-state glass-panel">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h3>No se encontraron reservas</h3>
+            <p>El Agente seleccionado no tiene reservas asociadas o registradas en el sistema actualmente.</p>
+          </div>
+        }
+      </div>
+    }
+  </main>
+</div>
